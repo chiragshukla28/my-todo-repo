@@ -1,0 +1,236 @@
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: stretch;
+  align-items: stretch;
+  padding: 0;
+  background: linear-gradient(135deg, #f7f2ff 0%, #eef4ff 100%);
+}
+
+.app-card {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 40px 36px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  margin-bottom: 0;
+  border-bottom: 1px solid rgba(47, 33, 71, 0.06);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #2f2147;
+}
+
+.app-header p {
+  margin: 0;
+  color: #6f6882;
+  font-size: 0.95rem;
+}
+
+.primary-button,
+.submit-button,
+.edit-button {
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: #729de3;
+}
+
+.primary-button:hover,
+.submit-button:hover,
+.edit-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  background: linear-gradient(195deg, #7f5cff 0%, #56c6ff 100%);
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 1rem;
+  box-shadow: 0 10px 20px rgba(127, 92, 255, 0.2);
+}
+
+.composer {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.task-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #d8c9ff;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: #2f2147;
+  outline: none;
+}
+
+.task-input:focus {
+  border-color: #7f5cff;
+  box-shadow: 0 0 0 3px rgba(127, 92, 255, 0.16);
+}
+
+.submit-button {
+  background: linear-gradient(195deg, #dae64f 0%, #34a51d 100%);
+  color: #fff;
+  padding: 12px 18px;
+}
+
+.sections-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
+  height: calc(100vh - 140px);
+  align-items: start;
+}
+
+.task-section {
+  /* flat column panels (no card) */
+  background: transparent;
+  border: none;
+  border-left: 1px solid rgba(47, 33, 71, 0.06);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.section-title h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  color: #2f2147;
+}
+
+.section-title p {
+  margin: 0;
+  color: #756f8e;
+  font-size: 0.95rem;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  overflow: auto;
+  max-height: calc(100vh - 240px);
+  padding-right: 8px;
+}
+
+.task-card {
+  background: transparent;
+  border: 1px solid rgba(47, 33, 71, 0.04);
+  border-radius: 8px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.section-button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  min-width: 0;
+}
+
+.section-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 24px rgba(70, 63, 195, 0.14);
+}
+
+.section-button:active {
+  transform: translateY(0);
+}
+
+.edit-button {
+  background: #f2efff;
+  color: #483fc7;
+  box-shadow: inset 0 0 0 1px rgba(103, 84, 232, 0.16);
+}
+
+.move-button {
+  background: linear-gradient(195deg, #4f7bff 0%, #2c4ed0 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(66, 100, 255, 0.2);
+}
+
+.secondary-button {
+  background: #f5f3ff;
+  color: #544daa;
+  box-shadow: inset 0 0 0 1px rgba(104, 83, 215, 0.16);
+}
+
+.delete-button {
+  background: linear-gradient(195deg, #ff7373 0%, #ffa6a6 100%);
+  color: #441a1a;
+  box-shadow: 0 14px 28px rgba(255, 88, 88, 0.18);
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.empty-state {
+  color: #7a7395;
+  font-size: 0.98rem;
+  padding: 18px;
+  border-radius: 18px;
+  background: #f8f5ff;
+}
+
+.task-text {
+  color: #2f2b51;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-card {
+    padding: 24px;
+  }
+
+  .composer {
+    flex-direction: column;
+  }
+
+  .task-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
